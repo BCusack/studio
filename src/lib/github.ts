@@ -66,7 +66,7 @@ export async function getRepoFiles(): Promise<string[]> {
   const allFiles: string[] = [];
   const directoriesToProcess: string[] = ['']; // Start at the root
 
-  let rateLimitHit = false;
+  const rateLimitHit = false;
   while (directoriesToProcess.length > 0) {
     const currentPath = directoriesToProcess.pop()!;
     const contents = await fetchRepoContents(currentPath);
