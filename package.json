@@ -52,7 +52,7 @@
     "lucide-react": "^0.475.0",
     "marked": "^12.0.2",
     "marked-katex-extension": "^5.1.7",
-    "next": "16.0.7",
+    "next": "16.4.6",
     "patch-package": "^8.0.0",
     "react": "19.2.1",
     "react-day-picker": "^9.12.0",
