@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { getConsent, setConsent, type ConsentDecision } from "@/lib/consent";
 import {
@@ -96,9 +97,9 @@ export default function CookieConsent() {
               Cookie settings
             </button>
             <span> · </span>
-            <a href="/privacy" className="underline hover:text-foreground">
+            <Link href="/privacy" className="underline hover:text-foreground">
               Privacy policy
-            </a>
+            </Link>
           </div>
         </div>
       </div>

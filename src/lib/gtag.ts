@@ -1,7 +1,7 @@
 declare global {
     interface Window {
         dataLayer: unknown[];
-        gtag: (...args: any[]) => void;
+        gtag: (...args: unknown[]) => void;
         openCookieSettings?: () => void;
     }
 }
@@ -11,9 +11,11 @@ function ensureGtagGlobal() {
     window.dataLayer = window.dataLayer || [];
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     window.gtag = window.gtag || (function gtag(this: any) {
-        // push arguments to dataLayer
+        // gtag.js requires the real Arguments object here: an array from
+        // rest params is silently ignored for commands such as "consent".
+        // eslint-disable-next-line prefer-rest-params
         (window.dataLayer as unknown[]).push(arguments);
-    } as unknown as (...args: any[]) => void);
+    } as unknown as (...args: unknown[]) => void);
 }
 
 export function updateGtagConsent(granted: boolean) {
