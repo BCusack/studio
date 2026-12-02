@@ -20,6 +20,9 @@ updates:
       # Remove once it supports 0.19.
       - dependency-name: katex
         versions: ['>=0.19.0']
+      # genkit and @genkit-ai/* require zod 3. Remove once genkit supports zod 4.
+      - dependency-name: zod
+        versions: ['>=4.0.0']
 
   - package-ecosystem: github-actions
     directory: /
