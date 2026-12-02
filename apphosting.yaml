@@ -6,11 +6,6 @@ runConfig:
   # more instances in response to increased traffic.
   maxInstances: 1
 env:
-  - variable: FIREBASE_STORAGE_BUCKET
-    value: seon-4ac19.firebasestorage.app
-    availability:
-      - BUILD
-      - RUNTIME
   - variable: GITHUB_ACCESS_TOKEN
     secret: GITHUB_ACCESS_TOKEN
     availability:
