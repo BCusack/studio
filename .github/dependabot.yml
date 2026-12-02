@@ -7,9 +7,19 @@ updates:
       day: monday
     open-pull-requests-limit: 5
     groups:
+      # All security fixes in one PR instead of one PR per package.
+      npm-security:
+        applies-to: security-updates
+        patterns: ['*']
       # One PR for routine minor/patch bumps; majors still arrive individually.
       npm-minor-patch:
+        applies-to: version-updates
         update-types: [minor, patch]
+    ignore:
+      # marked-katex-extension 5.x peers on katex >=0.16 <0.19.
+      # Remove once it supports 0.19.
+      - dependency-name: katex
+        versions: ['>=0.19.0']
 
   - package-ecosystem: github-actions
     directory: /
